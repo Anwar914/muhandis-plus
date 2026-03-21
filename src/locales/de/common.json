@@ -1,0 +1,42 @@
+{
+  "nav": {
+    "math": "Mathematik",
+    "science": "Naturwissenschaften",
+    "history": "Geschichte",
+    "languages": "Sprachen",
+    "login": "Anmelden",
+    "register": "Kostenlos starten"
+  },
+  "hero": {
+    "label": "LERNPLATTFORM AUF ARABISCH",
+    "title": "Schlau lernen. Tief verstehen. Sicher bestehen.",
+    "subtitle": "Tausende Lernvideos übersetzt ins Arabische — mit klaren Erklärungen für alle Schulstufen.",
+    "cta_start": "Jetzt lernen",
+    "cta_browse": "Themen erkunden"
+  },
+  "stats": {
+    "videos": "Lernvideos",
+    "subjects": "Themengebiete",
+    "success_rate": "Erfolgsquote"
+  },
+  "search": {
+    "placeholder": "Thema suchen… z.B. Ableitungen, Gravitation, Französische Revolution"
+  },
+  "video": {
+    "subtitles_available": "Arabische Untertitel ✓",
+    "subtitles_coming": "Demnächst",
+    "watch_now": "Jetzt ansehen",
+    "minutes": "Minuten",
+    "duration": "Dauer"
+  },
+  "subjects": {
+    "math": "Mathematik",
+    "chemistry": "Chemie",
+    "physics": "Physik",
+    "biology": "Biologie",
+    "history": "Geschichte",
+    "german": "Deutsch",
+    "english": "Englisch",
+    "economics": "Wirtschaft"
+  }
+}
