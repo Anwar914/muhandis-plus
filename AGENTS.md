@@ -1,6 +1,6 @@
 # Muhandis+ / StudyFlix Arabic — Agent Rules
 
-Shared instructions for Codex and Claude Code. Both agents must follow this file.
+Shared instructions for Codex, Claude Code and Gemini. All agents must follow this file.
 
 ## Project
 - Arabic e-learning platform built with Next.js 14 (App Router), React 18, TypeScript.
@@ -14,10 +14,10 @@ Shared instructions for Codex and Claude Code. Both agents must follow this file
 - Build: `npm run build` — must pass before any task is marked done
 - Translate subtitles: `DEEPL_API_KEY=... npm run translate <video.mp4>`
 
-## Working agreement (Codex + Claude Code)
+## Working agreement (Codex + Claude Code + Gemini)
 - Read `TASKS.md` before starting. Claim a task by writing your name next to it.
-- Work on your own branch: `codex/<task>` or `claude/<task>`. Never both edit the same file at the same time.
-- Default split: Codex = logic, API routes, scripts, build fixes. Claude Code = UI components, RTL/i18n, texts, review.
+- Work on your own branch: `codex/<task>`, `claude/<task>` or `gemini/<task>`. Never two agents edit the same file at the same time.
+- Default split: Codex = logic, API routes, scripts, build fixes. Claude Code = UI components, RTL/i18n, texts, review. Gemini = research, documentation, Arabic/German translation drafts, reading large files/context, second review.
 - Keep changes small and focused. Do not refactor unrelated code.
 - Never commit secrets, API keys, or `.env` files.
 - When finished: run `npm run build`, update `TASKS.md` (move task to Done, write a 2–3 line handoff note: what changed, which files, what is still open).
