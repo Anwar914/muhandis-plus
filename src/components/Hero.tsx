@@ -1,26 +1,59 @@
-﻿export default function Hero() {
+import type { Dict } from '@/lib/i18n'
+import PistonSim from './sim/PistonSim'
+import { AnimatedGridPattern } from './magicui/animated-grid-pattern'
+import CtaButton from './CtaButton'
+import { NumberTicker } from './magicui/number-ticker'
+import { cn } from '@/lib/utils'
+
+type HomeText = Dict['home']
+
+export default function Hero({ t }: { t: HomeText }) {
   return (
-    <section style={{padding:'56px 28px 40px',direction:'rtl',fontFamily:'Cairo,sans-serif'}}>
-      <p style={{fontSize:11,fontWeight:500,color:'#4fa3e0',letterSpacing:2,textTransform:'uppercase',marginBottom:14}}>
-        منصة التعلم الهندسي بالعربية
-      </p>
-      <h1 style={{fontFamily:'Cairo,sans-serif',fontSize:38,fontWeight:700,lineHeight:1.2,maxWidth:520,marginBottom:16,color:'#eef0f5'}}>
-        تعلّم الهندسة.<br/><span style={{color:'#4fa3e0'}}>فهم عميق.</span><br/>مستقبل واعد.
-      </h1>
-      <p style={{fontSize:15,color:'rgba(238,240,245,0.55)',maxWidth:420,lineHeight:1.7,marginBottom:28}}>
-        آلاف الفيديوهات الهندسية المترجمة للعربية — رياضيات، ميكانيكا، كهرباء، برمجة، وأكثر.
-      </p>
-      <div style={{display:'flex',gap:10}}>
-        <button style={{background:'#4fa3e0',color:'#0c0f14',border:'none',padding:'11px 24px',borderRadius:8,fontSize:14,fontWeight:600,cursor:'pointer',fontFamily:'Cairo,sans-serif'}}>ابدأ التعلم</button>
-        <button style={{background:'transparent',color:'#eef0f5',border:'0.5px solid rgba(255,255,255,0.2)',padding:'11px 24px',borderRadius:8,fontSize:14,cursor:'pointer',fontFamily:'Cairo,sans-serif'}}>استعرض المواد</button>
-      </div>
-      <div style={{display:'flex',gap:36,marginTop:36,paddingTop:28,borderTop:'0.5px solid rgba(255,255,255,0.08)'}}>
-        {[['٣٢٠٠+','فيديو هندسي'],['٨٥+','تخصص هندسي'],['٩٤٪','نسبة النجاح']].map(([num,label])=>(
-          <div key={label}>
-            <div style={{fontSize:22,fontWeight:700,color:'#4fa3e0',fontFamily:'Cairo,sans-serif'}}>{num}</div>
-            <div style={{fontSize:11,color:'rgba(238,240,245,0.4)',marginTop:2}}>{label}</div>
+    <section id="top" className="relative isolate overflow-hidden">
+      <AnimatedGridPattern
+        numSquares={18}
+        maxOpacity={0.12}
+        duration={5}
+        width={48}
+        height={48}
+        className={cn(
+          '-z-10 fill-gold/30 stroke-gold/10 text-gold',
+          '[mask-image:radial-gradient(70%_60%_at_50%_30%,white,transparent)]'
+        )}
+      />
+
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-14 pb-16 lg:grid-cols-[1fr_1.15fr] lg:pt-20">
+        <div>
+          <p className="mb-4 text-sm font-medium text-gold">{t.hero.label}</p>
+          <h1 className="font-display text-4xl leading-[1.2] font-extrabold text-ink sm:text-5xl">
+            {t.hero.title}
+          </h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{t.hero.subtitle}</p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <CtaButton target="#lab">{t.hero.cta_start}</CtaButton>
+            <a
+              href="#paths"
+              className="rounded-full border border-border px-6 py-3 text-ink transition-colors hover:border-gold/60"
+            >
+              {t.hero.cta_browse}
+            </a>
           </div>
-        ))}
+
+          <div className="mt-12 grid grid-cols-3 gap-6 border-t border-border pt-7">
+            {t.stats.map((s) => (
+              <div key={s.label}>
+                <div className="font-mono text-3xl font-medium text-gold-light" dir="ltr" aria-label={`${s.value}${s.suffix}`}>
+                  <NumberTicker value={s.value} className="text-gold-light dark:text-gold-light" aria-hidden="true" />
+                  <span aria-hidden="true">{s.suffix}</span>
+                </div>
+                <p className="mt-1 text-sm leading-snug text-muted">{s.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <PistonSim t={t.sim} />
       </div>
     </section>
   )

@@ -1,23 +1,71 @@
 /* src/app/globals.css */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Brand tokens (Tailwind v4 theme) ──────────────
+   Ink black, technical-drawing gold, burgundy for action and heat. */
+@theme {
+  --color-background: #0b0a0c;
+  --color-surface: #141216;
+  --color-surface-2: #1b181d;
+  --color-border: rgba(201, 169, 110, 0.16);
+  --color-ink: #efe9df;
+  --color-muted: #a39b90;
+  --color-gold: #c9a96e;
+  --color-gold-light: #e2c898;
+  --color-burgundy: #7d1f2c;
+  --color-burgundy-light: #a8394a;
+  --color-steel: #7f9bb8;
+
+  --font-body: var(--font-cairo), 'Cairo', sans-serif;
+  --font-display: var(--font-tajawal), 'Tajawal', 'Cairo', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Magic UI: Shimmer Button */
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+
+  @keyframes shimmer-slide {
+    to {
+      transform: translate(calc(100cqw - 100%), 0);
+    }
+  }
+  @keyframes spin-around {
+    0% {
+      transform: translateZ(0) rotate(0);
+    }
+    15%,
+    35% {
+      transform: translateZ(0) rotate(90deg);
+    }
+    65%,
+    85% {
+      transform: translateZ(0) rotate(270deg);
+    }
+    100% {
+      transform: translateZ(0) rotate(360deg);
+    }
+  }
+}
 
 /* ── Arabic Fonts ─────────────────────────────────── */
 :root {
+  --font-cairo: 'Cairo';
+  --font-tajawal: 'Tajawal';
   --font-arabic-body: var(--font-cairo), 'Cairo', sans-serif;
   --font-arabic-display: var(--font-tajawal), 'Tajawal', sans-serif;
 
-  /* Brand Colors */
+  /* Brand Colors (kept for existing code) */
   --gold: #c9a96e;
   --gold-light: #e2c898;
   --gold-dim: rgba(201, 169, 110, 0.15);
-  --bg-primary: #0a0a0f;
+  --bg-primary: #0b0a0c;
   --bg-secondary: rgba(255, 255, 255, 0.04);
   --bg-card: rgba(255, 255, 255, 0.04);
   --border: rgba(255, 255, 255, 0.08);
-  --text-primary: #f0ede8;
-  --text-muted: rgba(240, 237, 232, 0.5);
+  --text-primary: #efe9df;
+  --text-muted: rgba(239, 233, 223, 0.6);
 }
 
 /* ── RTL / LTR Direction ────────────────────────── */
@@ -31,30 +79,65 @@
   text-align: left;
 }
 
-/* ── Base Reset ──────────────────────────────────── */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
+/* ── Base ────────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
   font-family: var(--font-arabic-body);
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  line-height: 1.7;
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
 
 /* ── Typography ─────────────────────────────────── */
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-arabic-display);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.25;
+}
+
+/* Technical values and foreign terms stay left-to-right inside Arabic text */
+.ltr-term {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* ── Accessibility ─────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .motion-flow {
+    animation: none !important;
+  }
+}
+
+/* Dots moving along a cycle path (refrigeration diagram) */
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+.motion-flow {
+  animation: flow-dash 4s linear infinite;
+}
+
+/* Range inputs in brand colours */
+input[type='range'] {
+  accent-color: var(--gold);
 }
 
 /* ── Video Player (Video.js RTL) ────────────────── */
@@ -76,8 +159,8 @@ h1, h2, h3, h4 {
 
 /* ── Scrollbar ──────────────────────────────────── */
 ::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -85,25 +168,43 @@ h1, h2, h3, h4 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(201, 169, 110, 0.25);
   border-radius: 4px;
 }
 
 /* ── Animations ─────────────────────────────────── */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .animate-fade-up {
   animation: fadeUp 0.5s ease forwards;
 }
 
-.delay-100 { animation-delay: 0.1s; }
-.delay-200 { animation-delay: 0.2s; }
-.delay-300 { animation-delay: 0.3s; }
+.delay-100 {
+  animation-delay: 0.1s;
+}
+.delay-200 {
+  animation-delay: 0.2s;
+}
+.delay-300 {
+  animation-delay: 0.3s;
+}
 
 /* ── Gold Accent ────────────────────────────────── */
-.text-gold { color: var(--gold); }
-.bg-gold    { background: var(--gold); }
-.border-gold { border-color: var(--gold); }
+.text-gold {
+  color: var(--gold);
+}
+.bg-gold {
+  background: var(--gold);
+}
+.border-gold {
+  border-color: var(--gold);
+}

@@ -1,24 +1,30 @@
 // src/app/layout.tsx
-import type { Metadata } from 'next'
-import { Cairo, Tajawal } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+// Self-hosted fonts (no request to Google at build or run time)
+import '@fontsource/cairo/400.css'
+import '@fontsource/cairo/500.css'
+import '@fontsource/cairo/600.css'
+import '@fontsource/cairo/700.css'
+import '@fontsource/tajawal/500.css'
+import '@fontsource/tajawal/700.css'
+import '@fontsource/tajawal/800.css'
+import '@fontsource/jetbrains-mono/latin-400.css'
+import '@fontsource/jetbrains-mono/latin-500.css'
 import './globals.css'
+import { getDict } from '@/lib/i18n'
 
-const cairo = Cairo({
-  subsets: ['arabic', 'latin'],
-  variable: '--font-cairo',
-  weight: ['400', '500', '600', '700'],
-})
-
-const tajawal = Tajawal({
-  subsets: ['arabic', 'latin'],
-  variable: '--font-tajawal',
-  weight: ['400', '500', '700'],
-})
+const t = getDict('ar').meta
 
 export const metadata: Metadata = {
-  title: 'دراسةفليكس | StudyFlix بالعربية',
-  description: 'منصة التعلم التفاعلية بالعربية — آلاف الفيديوهات التعليمية',
-  keywords: ['تعلم', 'فيديو تعليمي', 'دراسة', 'مناهج', 'studyflix arabic'],
+  title: t.title,
+  description: t.description,
+  keywords: t.keywords,
+}
+
+export const viewport: Viewport = {
+  themeColor: '#0b0a0c',
+  width: 'device-width',
+  initialScale: 1,
 }
 
 export default function RootLayout({
@@ -27,10 +33,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="ar" dir="rtl">
-      <body className={`${cairo.variable} ${tajawal.variable}`}>
-        {children}
-      </body>
+    <html lang="ar" dir="rtl" className="dark">
+      <body className="bg-background text-ink antialiased">{children}</body>
     </html>
   )
 }
