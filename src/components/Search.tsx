@@ -1,6 +1,10 @@
-﻿'use client'
+'use client'
 import { useState } from 'react'
 import Fuse from 'fuse.js'
+import type { Dict } from '@/lib/i18n'
+import { MagicCard } from './magicui/magic-card'
+
+type LessonText = Dict['home']['lessons']
 
 const VIDEOS = [
   {id:1,title:'ميكانيكا التربة والأساسات',subject:'مدني',dur:'١٤ دق'},
@@ -19,40 +23,69 @@ const fuse = new Fuse(VIDEOS, {
   includeScore: true,
 })
 
-export default function Search() {
+export default function Search({ t }: { t: LessonText }) {
   const [query, setQuery] = useState('')
   const results = query.trim()
     ? fuse.search(query).map(r => r.item)
     : VIDEOS
 
   return (
-    <div style={{padding:'0 28px 40px',direction:'rtl',fontFamily:'Cairo,sans-serif'}}>
-      <div style={{position:'relative',marginBottom:20}}>
+    <section id="lessons" className="mx-auto max-w-6xl px-5 py-20">
+      <h2 className="font-display text-3xl font-bold text-ink sm:text-4xl">{t.title}</h2>
+      <p className="mt-3 text-muted">{t.subtitle}</p>
+
+      <div className="relative mt-8">
         <input
-          type='text'
+          type="search"
           value={query}
           onChange={e => setQuery(e.target.value)}
-          placeholder='ابحث… مثلاً: كهرباء، خوارزميات، موائع'
-          style={{width:'100%',background:'rgba(255,255,255,0.05)',border:'0.5px solid rgba(79,163,224,0.3)',borderRadius:12,padding:'13px 16px',fontSize:14,color:'#eef0f5',fontFamily:'Cairo,sans-serif',direction:'rtl',outline:'none'}}
+          placeholder={t.placeholder}
+          aria-label={t.placeholder}
+          className="w-full rounded-xl border border-gold/25 bg-surface px-4 py-3.5 text-ink placeholder:text-muted/70 focus:border-gold/60 focus:outline-none"
         />
         {query && (
-          <button onClick={()=>setQuery('')} style={{position:'absolute',left:12,top:'50%',transform:'translateY(-50%)',background:'rgba(255,255,255,0.08)',border:'none',color:'#eef0f5',width:22,height:22,borderRadius:'50%',cursor:'pointer',fontSize:12}}>✕</button>
+          <button
+            type="button"
+            onClick={() => setQuery('')}
+            aria-label={t.clear}
+            className="absolute end-3 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full bg-surface-2 text-sm text-ink"
+          >
+            ✕
+          </button>
         )}
       </div>
-      <p style={{fontSize:12,color:'rgba(238,240,245,0.35)',marginBottom:16}}>
-        {query ? <span><span style={{color:'#4fa3e0'}}>{results.length}</span> نتيجة لـ "{query}"</span> : <span><span style={{color:'#4fa3e0'}}>{results.length}</span> فيديو متاح</span>}
+
+      <p className="mt-4 mb-5 text-sm text-muted" aria-live="polite">
+        {query
+          ? <span><span className="font-mono text-gold">{results.length}</span> {t.results} «{query}»</span>
+          : <span><span className="font-mono text-gold">{results.length}</span> {t.available}</span>}
       </p>
-      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(200px,1fr))',gap:14}}>
-        {results.map(v=>(
-          <div key={v.id} style={{background:'rgba(255,255,255,0.03)',border:'0.5px solid rgba(255,255,255,0.07)',borderRadius:12,padding:16,cursor:'pointer'}}>
-            <p style={{fontSize:13,fontWeight:500,marginBottom:8,color:'#eef0f5'}}>{v.title}</p>
-            <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-              <span style={{fontSize:10,padding:'2px 8px',borderRadius:10,background:'rgba(79,163,224,0.1)',color:'#4fa3e0',border:'0.5px solid rgba(79,163,224,0.2)'}}>{v.subject}</span>
-              <span style={{fontSize:11,color:'rgba(238,240,245,0.3)'}}>{v.dur}</span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+
+      {results.length === 0 ? (
+        <p className="rounded-xl border border-dashed border-border p-8 text-center text-muted">{t.empty}</p>
+      ) : (
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {results.map(v => (
+            <li key={v.id}>
+              <MagicCard
+                className="h-full rounded-xl"
+                gradientFrom="#c9a96e"
+                gradientTo="#7d1f2c"
+                gradientColor="#1f1a1d"
+                gradientSize={180}
+              >
+                <div className="flex h-full min-h-[7.5rem] flex-col justify-between p-4">
+                  <p className="font-medium text-ink">{v.title}</p>
+                  <div className="mt-4 flex items-center justify-between">
+                    <span className="rounded-full border border-gold/30 px-2.5 py-0.5 text-xs text-gold-light">{v.subject}</span>
+                    <span className="text-xs text-muted">{v.dur}</span>
+                  </div>
+                </div>
+              </MagicCard>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   )
 }

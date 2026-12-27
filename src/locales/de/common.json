@@ -38,5 +38,284 @@
     "german": "Deutsch",
     "english": "Englisch",
     "economics": "Wirtschaft"
+  },
+  "meta": {
+    "title": "Muhandis+ | Maschinenbau verstehen – auf Arabisch",
+    "description": "Ingenieurwissen auf Arabisch mit interaktivem Simulationslabor und deutschen und englischen Fachbegriffen: Thermodynamik, Strömungsmechanik, Technisches Zeichnen und Regelungstechnik.",
+    "keywords": [
+      "Muhandis+",
+      "Maschinenbau",
+      "Thermodynamik",
+      "Simulation",
+      "Arabisch"
+    ]
+  },
+  "home": {
+    "nav": {
+      "brand": "Muhandis",
+      "paths": "Lernpfade",
+      "lab": "Simulationslabor",
+      "lessons": "Lektionen",
+      "tools": "Werkzeuge",
+      "projects": "Anwendungen",
+      "login": "Anmelden",
+      "register": "Kostenlos starten",
+      "menu": "Menü"
+    },
+    "hero": {
+      "label": "Maschinenbau-Plattform auf Arabisch",
+      "title": "Verstehe die Maschine von innen – und berechne sie.",
+      "subtitle": "Lektionen auf Arabisch, die jedes Gesetz mit einer Simulation zum Selbersteuern verbinden – mit deutschem und englischem Fachbegriff zu jedem Konzept.",
+      "cta_start": "Simulationslabor öffnen",
+      "cta_browse": "Lernpfade ansehen"
+    },
+    "stats": [
+      {
+        "value": 8,
+        "suffix": "",
+        "label": "interaktive Einheiten in Thermo"
+      },
+      {
+        "value": 20,
+        "suffix": "+",
+        "label": "3D-Modelle realer Maschinen"
+      },
+      {
+        "value": 3,
+        "suffix": "",
+        "label": "Sprachen je Fachbegriff: AR, DE, EN"
+      }
+    ],
+    "sim": {
+      "title": "Kolben-Zylinder, ideales Gas",
+      "sheet": "Blatt 1: Kolben-Zylinder",
+      "temperature": "Temperatur",
+      "volume": "Volumen",
+      "pressure": "Druck",
+      "law": "P · V = n · R · T",
+      "hint": "Bewege die Regler: Der Druck folgt der absoluten Temperatur und sinkt mit dem Volumen.",
+      "chart": "P über T beim aktuellen Volumen",
+      "amount": "Stoffmenge: 0,04 mol"
+    },
+    "paths": {
+      "title": "Lernpfade im Maschinenbau",
+      "subtitle": "Die Fächer hängen zusammen: Die Grundlagen speisen die Thermodynamik, sie wiederum trägt Strömung, Energie und Regelung. Die Linien zeigen die Abhängigkeit.",
+      "available": "Jetzt verfügbar",
+      "project": "Eigenes Projekt",
+      "soon": "In Vorbereitung",
+      "open": "Öffnen",
+      "nodes": {
+        "math": {
+          "ar": "الرياضيات الهندسية",
+          "de": "Ingenieurmathematik",
+          "en": "Engineering Mathematics"
+        },
+        "mech": {
+          "ar": "الميكانيكا التقنية",
+          "de": "Technische Mechanik",
+          "en": "Engineering Mechanics"
+        },
+        "mat": {
+          "ar": "علم المواد",
+          "de": "Werkstoffkunde",
+          "en": "Materials Science"
+        },
+        "thermo": {
+          "ar": "الديناميكا الحرارية",
+          "de": "Thermodynamik",
+          "en": "Thermodynamics"
+        },
+        "fluid": {
+          "ar": "ميكانيكا الموائع",
+          "de": "Strömungsmechanik",
+          "en": "Fluid Mechanics"
+        },
+        "control": {
+          "ar": "هندسة التحكم",
+          "de": "Regelungstechnik",
+          "en": "Control Engineering"
+        },
+        "drawing": {
+          "ar": "الرسم الهندسي",
+          "de": "Technisches Zeichnen",
+          "en": "Technical Drawing"
+        },
+        "energy": {
+          "ar": "تقنيات الطاقة",
+          "de": "Energietechnik",
+          "en": "Energy Systems"
+        }
+      }
+    },
+    "lab": {
+      "title": "Simulationslabor",
+      "subtitle": "Der komplette Thermo-Kurs direkt auf der Seite: echte Stoffdaten für Wasser und Kältemittel, 3D-Modelle von Turbinen, Pumpen und Motoren.",
+      "frame_title": "Thermo (Thermodynamik)",
+      "load": "Labor hier starten",
+      "load_note": "Lädt ca. 2 MB erst nach dem Klick",
+      "fullscreen": "Als ganze Seite öffnen",
+      "iframe_title": "Interaktiver Thermo-Kurs",
+      "cards": [
+        {
+          "key": "ph",
+          "name": "Kältekreis im log p-h-Diagramm",
+          "desc": "Echtes R32-Klimagerät: Verflüssiger, Verdichter, Expansionsventil und Leistungszahl COP.",
+          "cta": "Einheit 8 öffnen",
+          "unit": 8
+        },
+        {
+          "key": "hs",
+          "name": "Mollier-Diagramm und Dampfturbine",
+          "desc": "Expansion in der Turbine im h-s-Diagramm mit einstellbarem Wirkungsgrad.",
+          "cta": "Einheit 5 öffnen",
+          "unit": 5
+        },
+        {
+          "key": "ts",
+          "name": "Carnot-Prozess im T-s-Diagramm",
+          "desc": "Fläche gleich Wärme: Sieh, wie Irreversibilität den Wirkungsgrad senkt.",
+          "cta": "Einheit 6 öffnen",
+          "unit": 6
+        },
+        {
+          "key": "cycles",
+          "name": "Otto, Diesel, Joule und Rankine",
+          "desc": "Vier Kreisprozesse in einem Diagramm, mit Motor und Anlage in 3D.",
+          "cta": "Einheit 7 öffnen",
+          "unit": 7
+        },
+        {
+          "key": "tv",
+          "name": "Wasser im T-v-Diagramm",
+          "desc": "Von der unterkühlten Flüssigkeit bis zum Heißdampf, mit IAPWS-Dampftafel.",
+          "cta": "Einheit 3 öffnen",
+          "unit": 3
+        }
+      ]
+    },
+    "lessons": {
+      "title": "Lektionen",
+      "subtitle": "Durchsuche die verfügbaren Lektionen nach Titel oder Fach.",
+      "placeholder": "Suchen… z.B. Elektrotechnik, Algorithmen, Strömung",
+      "clear": "Suche löschen",
+      "results": "Ergebnisse für",
+      "available": "Lektionen verfügbar",
+      "empty": "Keine Treffer. Versuche ein anderes Wort, z.B. Mechanik."
+    },
+    "tools": {
+      "title": "Ingenieur-Werkzeuge",
+      "subtitle": "Kleine Rechnungen für jeden Tag, mit Einheiten.",
+      "carnot": {
+        "name": "Carnot-Wirkungsgrad",
+        "hot": "Temperatur der warmen Quelle",
+        "cold": "Temperatur der kalten Senke",
+        "result": "Maximal möglicher Wirkungsgrad",
+        "note": "η = 1 − T_L / T_H in Kelvin"
+      },
+      "units": {
+        "name": "Druckeinheiten umrechnen",
+        "value": "Wert",
+        "from": "Von"
+      },
+      "glossary": {
+        "name": "Fachbegriffe",
+        "placeholder": "Begriff suchen",
+        "terms": [
+          [
+            "الإنثالبي",
+            "Enthalpie",
+            "Enthalpy"
+          ],
+          [
+            "الإنتروبيا",
+            "Entropie",
+            "Entropy"
+          ],
+          [
+            "الكفاءة",
+            "Wirkungsgrad",
+            "Efficiency"
+          ],
+          [
+            "الضاغط",
+            "Verdichter",
+            "Compressor"
+          ],
+          [
+            "المبادل الحراري",
+            "Wärmeübertrager",
+            "Heat exchanger"
+          ],
+          [
+            "مادة التبريد",
+            "Kältemittel",
+            "Refrigerant"
+          ],
+          [
+            "التوربين",
+            "Turbine",
+            "Turbine"
+          ],
+          [
+            "جودة البخار",
+            "Dampfgehalt",
+            "Steam quality"
+          ]
+        ]
+      }
+    },
+    "projects": {
+      "title": "Praxisanwendungen",
+      "subtitle": "Jedes Gesetz im Kurs endet bei einer Maschine, die du kennst. Diese Beispiele rechnest du selbst.",
+      "compute": "Was du berechnest",
+      "open": "In Thermo öffnen",
+      "items": [
+        {
+          "key": "hp",
+          "name": "Wärmepumpe für ein Wohnhaus",
+          "de": "Wärmepumpe",
+          "points": [
+            "Leistungszahl COP bei verschiedenen Außentemperaturen",
+            "Einfluss des Kältemittels"
+          ],
+          "unit": 8
+        },
+        {
+          "key": "plant",
+          "name": "Dampfkraftwerk",
+          "de": "Dampfkraftwerk",
+          "points": [
+            "Turbinenarbeit und Rankine-Wirkungsgrad",
+            "Dampfgehalt am Turbinenaustritt"
+          ],
+          "unit": 7
+        },
+        {
+          "key": "engine",
+          "name": "Pkw-Motor",
+          "de": "Verbrennungsmotor",
+          "points": [
+            "Otto-Wirkungsgrad über dem Verdichtungsverhältnis",
+            "Zu- und abgeführte Wärme"
+          ],
+          "unit": 7
+        },
+        {
+          "key": "gt",
+          "name": "Gasturbine",
+          "de": "Gasturbine",
+          "points": [
+            "Verhältnis Verdichter- zu Turbinenarbeit",
+            "Wirkungsgrad über dem Druckverhältnis"
+          ],
+          "unit": 7
+        }
+      ]
+    },
+    "footer": {
+      "line": "Muhandis+ ist eine Lernplattform mit eigenen Inhalten. Interaktive Komponenten mit Magic UI.",
+      "github": "Quellcode auf GitHub",
+      "top": "Nach oben"
+    }
   }
 }

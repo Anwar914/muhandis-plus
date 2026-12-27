@@ -99,7 +99,11 @@ dreht sich automatisch auf LTR (Deutsch) oder RTL (Arabisch).
 | Framework         | Next.js 14 (App Router)  |
 | RTL-Support       | CSS `direction: rtl`     |
 | Übersetzungen     | i18next + react-i18next  |
-| Arabische Fonts   | Cairo + Tajawal (Google) |
+| Arabische Fonts   | Cairo + Tajawal (self-hosted, @fontsource) |
+| Styling           | Tailwind CSS 4           |
+| UI-Komponenten    | Magic UI (MIT) in `src/components/magicui/` |
+| Animation         | motion                   |
+| Simulationslabor  | Thermo-Kurs in `public/thermo/index.html` |
 | Video-Player      | Video.js 8               |
 | Untertitel-Format | WebVTT (.vtt)            |
 | Transkription     | OpenAI Whisper           |
